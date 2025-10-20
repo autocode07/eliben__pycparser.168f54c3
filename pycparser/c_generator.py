@@ -24,8 +24,10 @@ class CGenerator(object):
         return ' ' * self.indent_level
 
     def visit(self, node):
-        method = 'visit_' + node.__class__.__name__
-        return getattr(self, method, self.generic_visit)(node)
+        """TODO: Implement this function"""
+        method_name = 'visit_' + node.__class__.__name__
+        visitor = getattr(self, method_name, self.generic_visit)
+        return visitor(node)
 
     def generic_visit(self, node):
         #~ print('generic:', type(node))
