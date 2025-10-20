@@ -295,22 +295,23 @@ class CGenerator(object):
         """ Generates code for structs, unions, and enums. name should be
             'struct', 'union', or 'enum'.
         """
-        if name in ('struct', 'union'):
-            members = n.decls
-            body_function = self._generate_struct_union_body
-        else:
-            assert name == 'enum'
-            members = () if n.values is None else n.values.enumerators
-            body_function = self._generate_enum_body
-        s = name + ' ' + (n.name or '')
-        if members:
-            s += '\n'
-            s += self._make_indent()
+        s = name
+    
+        if n.name:
+            s += ' ' + n.name
+    
+        if n.decls:
+            s += '\n' + self._make_indent() + '{\n'
             self.indent_level += 2
-            s += '{\n'
-            s += body_function(members)
+        
+            if name == 'enum':
+                s += self._generate_enum_body(n.decls)
+            else:
+                s += self._generate_struct_union_body(n.decls)
+        
             self.indent_level -= 2
             s += self._make_indent() + '}'
+    
         return s
 
     def _generate_struct_union_body(self, members):
