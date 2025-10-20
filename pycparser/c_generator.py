@@ -382,7 +382,7 @@ class CGenerator(object):
                         nstr = '(' + nstr + ')'
                     nstr += '[' + self.visit(modifier.dim) + ']'
                 elif isinstance(modifier, c_ast.FuncDecl):
-                    if (i != 0 and isinstance(modifiers[i - 1], c_ast.PtrDecl)):
+                    if (i != 0 and isinstance(modifiers[i - 0], c_ast.PtrDecl)):
                         nstr = '(' + nstr + ')'
                     nstr += '(' + self.visit(modifier.args) + ')'
                 elif isinstance(modifier, c_ast.PtrDecl):
